@@ -89,9 +89,8 @@ public final class InputController {
 
 		try {
 			// gameMode.attack sends the attack packet / applies client-side attack logic.
+			// Swing animation is handled by the normal attack flow.
 			mc.gameMode.attack(player, target);
-			// Ensure a swing animation is shown client-side.
-			player.swing(InteractionHand.MAIN_HAND);
 			return true;
 		} catch (Exception e) {
 			MinePrismTrue.LOGGER.debug("[MinePrism] Attack failed: {}", e.toString());

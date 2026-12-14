@@ -7,7 +7,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 import com.mineprismtrue.MinePrismTrue;
 import com.mineprismtrue.client.bot.BotController;
@@ -52,7 +51,7 @@ public final class MinePrismTrueClient implements ClientModInitializer {
 		openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.mineprismtrue.open_menu",
 				InputConstants.Type.KEYBOARD,
-				GLFW.GLFW_KEY_LEFT_BRACKET,
+				91, // GLFW_KEY_LEFT_BRACKET '['
 				category
 		));
 
@@ -66,7 +65,7 @@ public final class MinePrismTrueClient implements ClientModInitializer {
 		emergencyStopKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.mineprismtrue.emergency_stop",
 				InputConstants.Type.KEYBOARD,
-				GLFW.GLFW_KEY_RIGHT_BRACKET,
+				93, // GLFW_KEY_RIGHT_BRACKET ']'
 				category
 		));
 	}

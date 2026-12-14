@@ -123,11 +123,11 @@ public final class InventoryManager {
 
 	public static void selectHotbarSlot(LocalPlayer player, int slot) {
 		if (slot < 0 || slot > 8) return;
-		player.getInventory().selected = slot;
+		player.getInventory().setSelectedSlot(slot);
 	}
 
 	public static int getSelectedSlot(LocalPlayer player) {
-		return player.getInventory().selected;
+		return player.getInventory().getSelectedSlot();
 	}
 
 	public static ItemStack getSelectedStack(LocalPlayer player) {
@@ -142,7 +142,7 @@ public final class InventoryManager {
 		return false;
 	}
 
-	private static boolean isShield(ItemStack stack) {
+	public static boolean isShield(ItemStack stack) {
 		return !stack.isEmpty() && stack.is(Items.SHIELD);
 	}
 
