@@ -1,0 +1,9 @@
+{
+	"required": false,
+	"package": "com.mineprismtrue.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

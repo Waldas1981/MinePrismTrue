@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "mineprismtrue",
+	"version": "${version}",
+	"name": "MinePrism True",
+	"description": "A client-side autonomous PvP assistant for Minecraft Java 26.3. Opens a control screen with the [ key (configurable), scans inventory, selects targets, and runs a rule-based combat loop with safety stops. Built as a transparent, testable baseline - not a claim of perfect play.",
+	"authors": [
+		"Waldas1981"
+	],
+	"contact": {
+		"sources": "https://github.com/Waldas1981/MinePrismTrue"
+	},
+	"license": "MIT",
+	"icon": "assets/mineprismtrue/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.mineprismtrue.client.MinePrismTrueClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "mineprismtrue.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
