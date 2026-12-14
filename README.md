@@ -43,11 +43,11 @@ This project is intentionally **honest and testable**: it is a rule-based/utilit
 ## Usage
 
 1. Join a world/server where you are allowed to use client-side automation.
-2. Press **`[`** (default) to open the MinePrism True control screen.
+2. Press **`[`** (default) or type **`/mineprism`** to open the MinePrism True control screen.
 3. Configure mode/targets/toggles.
 4. Click **Start**.
 5. Close the screen - the bot runs hands-free.
-6. Press **`]`** (default) for immediate emergency stop, or press **`[`** and click **Stop**.
+6. Press **`]`** (default) for immediate emergency stop, type **`/mineprism stop`**, or press **`[`** and click **Stop**.
 
 All keybinds are configurable in Minecraft's normal Controls menu under "MinePrism True".
 

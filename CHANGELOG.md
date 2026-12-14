@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 - 2026-12-14
+
+### Fixed / improved
+- Added `/mineprism` client command (open menu) plus `/mineprism start|stop|toggle|status` as a reliable fallback when keybinds are unavailable.
+- Made keybind registration resilient: falls back to `KeyMapping.Category.MISC` if custom category registration fails.
+- HUD/chat hints now mention `/mineprism`.
+
 ## 0.1.2 - 2026-12-14
 
 ### Fixed / improved

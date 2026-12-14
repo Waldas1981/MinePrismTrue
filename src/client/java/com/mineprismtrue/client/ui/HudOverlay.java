@@ -45,7 +45,7 @@ public final class HudOverlay {
 			// When idle, show a small hint so the user knows the mod is loaded.
 			boolean idle = !status.isRunning() && (status.getLastError() == null || status.getLastError().isBlank());
 			if (idle) {
-				graphics.text(mc.font, Component.literal("MinePrism True ready ([ = menu)"), x, y, 0xFFB8E6FF);
+				graphics.text(mc.font, Component.literal("MinePrism ready ([ or /mineprism = menu)"), x, y, 0xFFB8E6FF);
 				return;
 			}
 
