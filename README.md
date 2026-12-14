@@ -80,7 +80,7 @@ All keybinds are configurable in Minecraft's normal Controls menu under "MinePri
 The built mod jar will be in:
 
 ```text
-build/libs/mineprismtrue-0.1.0.jar
+build/libs/mineprismtrue-<version>.jar
 ```
 
 ### GitHub Actions

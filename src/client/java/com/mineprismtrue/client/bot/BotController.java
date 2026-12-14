@@ -406,6 +406,7 @@ public final class BotController {
 	}
 
 	private boolean isBlockingScreen(Minecraft mc) {
+		if (mc.gui == null) return false;
 		var screen = mc.gui.screen();
 		if (screen == null) return false;
 		// Our own screen is a GUI too - pause while it's open so user can click.

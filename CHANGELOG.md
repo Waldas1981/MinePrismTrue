@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.1 - 2026-12-14
+
+Crash-hardening release (no user crash log was provided; fixes are defensive).
+
+### Fixed / hardened
+- Removed empty mixin config/reference (no mixins are used by this mod).
+- Made client initialization defensive so HUD/keybinding registration failures are logged instead of crashing startup.
+- Made HUD rendering defensive (null checks + one-time error logging) so render-loop exceptions do not crash the game.
+- Made tick handling defensive (null GUI/keybinding guards; uncaught tick errors trigger emergency stop and are logged).
+- Added GUI null guard in bot screen-blocking check.
+
+### Notes
+- If you still get a crash, share the crash report (`crash-reports/*.txt`) or `logs/latest.log`; the root cause can then be confirmed and fixed precisely.
+
 ## 0.1.0 - 2026-12-14
 
 Initial baseline release (source-first, honest scope).

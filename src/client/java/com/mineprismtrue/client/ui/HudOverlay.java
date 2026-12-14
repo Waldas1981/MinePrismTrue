@@ -17,6 +17,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
  */
 public final class HudOverlay {
 	private static final Identifier ID = MinePrismTrue.id("hud");
+	private static boolean renderErrorLogged = false;
 
 	private HudOverlay() {
 	}
@@ -27,33 +28,46 @@ public final class HudOverlay {
 	}
 
 	private static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, BotController controller) {
-		if (!controller.config().hudOverlayEnabled) return;
+		try {
+			if (controller == null || controller.config() == null) return;
+			if (!controller.config().hudOverlayEnabled) return;
 
-		BotStatus status = controller.status();
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.gui.hud.isHidden()) return;
-		// Show overlay when running/paused, or when there's a recent error; hide when fully idle.
-		if (!status.isRunning() && (status.getLastError() == null || status.getLastError().isBlank())) {
-			return;
-		}
+			BotStatus status = controller.status();
+			if (status == null) return;
 
-		int x = 4;
-		int y = 4;
-		int color = status.isRunning() ? 0xFF7CFC9A : 0xFFFFCC66;
-		if (status.isRunning() && status.isPaused()) color = 0xFFFFD966;
-		if (!status.getLastError().isBlank()) color = 0xFFFF8888;
+			Minecraft mc = Minecraft.getInstance();
+			if (mc == null || mc.gui == null || mc.gui.hud == null) return;
+			if (mc.options != null && mc.gui.hud.isHidden()) return;
 
-		String line1 = "MinePrism: " + status.summaryLine() + " [" + controller.config().mode.displayName() + "]";
-		String line2 = "Target: " + status.getTargetName();
-		String line3 = "Plan: " + status.getPlan();
+			// Show overlay when running/paused, or when there's a recent error; hide when fully idle.
+			if (!status.isRunning() && (status.getLastError() == null || status.getLastError().isBlank())) {
+				return;
+			}
 
-		graphics.text(mc.font, Component.literal(line1), x, y, color);
-		graphics.text(mc.font, Component.literal(line2), x, y + 10, 0xFFE6E6E6);
-		graphics.text(mc.font, Component.literal(line3), x, y + 20, 0xFFE6E6E6);
+			int x = 4;
+			int y = 4;
+			int color = status.isRunning() ? 0xFF7CFC9A : 0xFFFFCC66;
+			if (status.isRunning() && status.isPaused()) color = 0xFFFFD966;
+			if (status.getLastError() != null && !status.getLastError().isBlank()) color = 0xFFFF8888;
 
-		String reason = status.getLastReason();
-		if (reason != null && !reason.isBlank()) {
-			graphics.text(mc.font, Component.literal("Why: " + trim(reason, 64)), x, y + 30, 0xFFB8B8B8);
+			String line1 = "MinePrism: " + status.summaryLine() + " [" + controller.config().mode.displayName() + "]";
+			String line2 = "Target: " + status.getTargetName();
+			String line3 = "Plan: " + status.getPlan();
+
+			graphics.text(mc.font, Component.literal(line1), x, y, color);
+			graphics.text(mc.font, Component.literal(line2), x, y + 10, 0xFFE6E6E6);
+			graphics.text(mc.font, Component.literal(line3), x, y + 20, 0xFFE6E6E6);
+
+			String reason = status.getLastReason();
+			if (reason != null && !reason.isBlank()) {
+				graphics.text(mc.font, Component.literal("Why: " + trim(reason, 64)), x, y + 30, 0xFFB8B8B8);
+			}
+		} catch (Throwable t) {
+			// Never crash the render loop. Log once to aid debugging.
+			if (!renderErrorLogged) {
+				renderErrorLogged = true;
+				MinePrismTrue.LOGGER.error("[MinePrism] HUD render error (overlay disabled until restart)", t);
+			}
 		}
 	}
 

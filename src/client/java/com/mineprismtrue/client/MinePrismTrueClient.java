@@ -35,12 +35,33 @@ public final class MinePrismTrueClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		instance = this;
-		this.config = MinePrismConfig.load();
+		try {
+			this.config = MinePrismConfig.load();
+		} catch (Throwable t) {
+			MinePrismTrue.LOGGER.error("[MinePrism] Failed to load config, using defaults", t);
+			this.config = new MinePrismConfig();
+		}
+
 		this.controller = new BotController(config);
 
-		registerKeyMappings();
-		registerTickHandler();
-		HudOverlay.register(controller);
+		try {
+			registerKeyMappings();
+		} catch (Throwable t) {
+			MinePrismTrue.LOGGER.error("[MinePrism] Failed to register key mappings", t);
+		}
+
+		try {
+			registerTickHandler();
+		} catch (Throwable t) {
+			MinePrismTrue.LOGGER.error("[MinePrism] Failed to register tick handler", t);
+		}
+
+		try {
+			HudOverlay.register(controller);
+		} catch (Throwable t) {
+			// Non-fatal: HUD overlay failure should not crash the game.
+			MinePrismTrue.LOGGER.error("[MinePrism] Failed to register HUD overlay (non-fatal)", t);
+		}
 
 		MinePrismTrue.LOGGER.info("[MinePrism] Initialized. Open menu key defaults to '['. Emergency stop defaults to ']'.");
 	}
@@ -75,25 +96,45 @@ public final class MinePrismTrueClient implements ClientModInitializer {
 	}
 
 	private void onEndTick(Minecraft client) {
-		// Handle keybinds even if bot isn't running.
-		while (openMenuKey.consumeClick()) {
-			if (client.gui.screen() instanceof MinePrismScreen) {
-				client.gui.screen().onClose();
-			} else {
-				client.gui.setScreen(new MinePrismScreen(controller, client.gui.screen()));
+		try {
+			if (controller == null) return;
+
+			// Handle keybinds even if bot isn't running.
+			if (openMenuKey != null) {
+				while (openMenuKey.consumeClick()) {
+					if (client.gui != null && client.gui.screen() instanceof MinePrismScreen) {
+						client.gui.screen().onClose();
+					} else if (client.gui != null) {
+						client.gui.setScreen(new MinePrismScreen(controller, client.gui.screen()));
+					}
+				}
+			}
+
+			if (toggleBotKey != null) {
+				while (toggleBotKey.consumeClick()) {
+					controller.toggle();
+				}
+			}
+
+			if (emergencyStopKey != null) {
+				while (emergencyStopKey.consumeClick()) {
+					if (controller.status().isRunning()) {
+						controller.emergencyStop();
+					}
+				}
+			}
+
+			controller.tick(client);
+		} catch (Throwable t) {
+			// Never crash the game because of the bot tick.
+			MinePrismTrue.LOGGER.error("[MinePrism] Unhandled error in client tick (inputs released)", t);
+			try {
+				if (controller != null) {
+					controller.emergencyStop();
+				}
+			} catch (Throwable ignored) {
+				// Last resort: do nothing.
 			}
 		}
-
-		while (toggleBotKey.consumeClick()) {
-			controller.toggle();
-		}
-
-		while (emergencyStopKey.consumeClick()) {
-			if (controller.status().isRunning()) {
-				controller.emergencyStop();
-			}
-		}
-
-		controller.tick(client);
 	}
 }
