@@ -406,11 +406,12 @@ public final class BotController {
 	}
 
 	private boolean isBlockingScreen(Minecraft mc) {
-		if (mc.screen == null) return false;
+		var screen = mc.gui.screen();
+		if (screen == null) return false;
 		// Our own screen is a GUI too - pause while it's open so user can click.
 		// Chat screen is also blocking.
-		if (mc.screen instanceof MinePrismScreen) return true;
-		if (mc.screen instanceof ChatScreen) return true;
+		if (screen instanceof MinePrismScreen) return true;
+		if (screen instanceof ChatScreen) return true;
 		// Any other screen blocks bot actions.
 		return true;
 	}

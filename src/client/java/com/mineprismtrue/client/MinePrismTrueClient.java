@@ -77,10 +77,10 @@ public final class MinePrismTrueClient implements ClientModInitializer {
 	private void onEndTick(Minecraft client) {
 		// Handle keybinds even if bot isn't running.
 		while (openMenuKey.consumeClick()) {
-			if (client.screen instanceof MinePrismScreen) {
-				client.screen.onClose();
+			if (client.gui.screen() instanceof MinePrismScreen) {
+				client.gui.screen().onClose();
 			} else {
-				client.setScreen(new MinePrismScreen(controller, client.screen));
+				client.gui.setScreen(new MinePrismScreen(controller, client.gui.screen()));
 			}
 		}
 

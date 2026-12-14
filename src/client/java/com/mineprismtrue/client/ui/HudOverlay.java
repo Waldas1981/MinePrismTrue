@@ -31,7 +31,7 @@ public final class HudOverlay {
 
 		BotStatus status = controller.status();
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.options.hideGui) return;
+		if (mc.gui.hud.isHidden()) return;
 		// Show overlay when running/paused, or when there's a recent error; hide when fully idle.
 		if (!status.isRunning() && (status.getLastError() == null || status.getLastError().isBlank())) {
 			return;

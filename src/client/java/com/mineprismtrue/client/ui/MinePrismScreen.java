@@ -216,7 +216,7 @@ public class MinePrismScreen extends Screen {
 		controller.config().save();
 		Minecraft mc = this.minecraft;
 		if (mc != null) {
-			mc.setScreen(parent);
+			mc.gui.setScreen(parent);
 		}
 	}
 
