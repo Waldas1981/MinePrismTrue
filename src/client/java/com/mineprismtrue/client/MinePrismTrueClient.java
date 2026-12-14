@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 import com.mineprismtrue.MinePrismTrue;
@@ -23,6 +24,8 @@ public final class MinePrismTrueClient implements ClientModInitializer {
 	private KeyMapping openMenuKey;
 	private KeyMapping toggleBotKey;
 	private KeyMapping emergencyStopKey;
+	private boolean welcomeSent;
+	private boolean tickErrorSent;
 
 	public static MinePrismTrueClient getInstance() {
 		return instance;
@@ -99,6 +102,11 @@ public final class MinePrismTrueClient implements ClientModInitializer {
 		try {
 			if (controller == null) return;
 
+			if (!welcomeSent && client.player != null) {
+				welcomeSent = true;
+				client.player.sendSystemMessage(Component.literal("[MinePrism] Loaded. Press [ to open menu, ] for emergency stop. (Controls -> Key Binds -> MinePrism True)"));
+			}
+
 			// Handle keybinds even if bot isn't running.
 			if (openMenuKey != null) {
 				while (openMenuKey.consumeClick()) {
@@ -134,6 +142,10 @@ public final class MinePrismTrueClient implements ClientModInitializer {
 				}
 			} catch (Throwable ignored) {
 				// Last resort: do nothing.
+			}
+			if (!tickErrorSent && client != null && client.player != null) {
+				tickErrorSent = true;
+				client.player.sendSystemMessage(Component.literal("[MinePrism] Error: " + t.getClass().getSimpleName() + ": " + String.valueOf(t.getMessage())));
 			}
 		}
 	}

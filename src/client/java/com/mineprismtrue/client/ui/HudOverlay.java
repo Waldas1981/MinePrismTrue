@@ -39,13 +39,16 @@ public final class HudOverlay {
 			if (mc == null || mc.gui == null || mc.gui.hud == null) return;
 			if (mc.options != null && mc.gui.hud.isHidden()) return;
 
-			// Show overlay when running/paused, or when there's a recent error; hide when fully idle.
-			if (!status.isRunning() && (status.getLastError() == null || status.getLastError().isBlank())) {
+			int x = 4;
+			int y = 4;
+
+			// When idle, show a small hint so the user knows the mod is loaded.
+			boolean idle = !status.isRunning() && (status.getLastError() == null || status.getLastError().isBlank());
+			if (idle) {
+				graphics.text(mc.font, Component.literal("MinePrism True ready ([ = menu)"), x, y, 0xFFB8E6FF);
 				return;
 			}
 
-			int x = 4;
-			int y = 4;
 			int color = status.isRunning() ? 0xFF7CFC9A : 0xFFFFCC66;
 			if (status.isRunning() && status.isPaused()) color = 0xFFFFD966;
 			if (status.getLastError() != null && !status.getLastError().isBlank()) color = 0xFFFF8888;

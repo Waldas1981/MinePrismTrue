@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 - 2026-12-14
+
+### Fixed / improved
+- Added always-visible HUD hint when idle: "MinePrism True ready ([ = menu)" so users can confirm the mod is loaded.
+- Added one-time in-game chat message on world join with keybind instructions.
+- Tick errors are now reported once in chat (class + message) to make diagnosis possible without log files.
+
 ## 0.1.1 - 2026-12-14
 
 Crash-hardening release (no user crash log was provided; fixes are defensive).
